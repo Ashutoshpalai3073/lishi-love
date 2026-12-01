@@ -84,7 +84,12 @@ export default function App() {
   };
 
   const yesScale = Math.min(1 + noCount * 0.15, 2.2);
-  const today = new Date().toLocaleDateString("en-CA");
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
   const prettyDate = day
     ? new Date(day + "T00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })
     : "";
@@ -110,7 +115,7 @@ export default function App() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "The date could not be sent. Please try again.");
+        throw new Error(result.body?.message || result.message || "The date could not be sent. Please try again.");
       }
 
       setStage("done");
